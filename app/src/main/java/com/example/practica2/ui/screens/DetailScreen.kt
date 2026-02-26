@@ -48,18 +48,5 @@ fun DetailScreen(
                 .fillMaxWidth()
                 .height(300.dp)
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(movie.title, style = MaterialTheme.typography.headlineSmall)
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text("Director: ${movie.director}")
-        Text("Año: ${movie.release_date}")
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(movie.description)
     }
 }
