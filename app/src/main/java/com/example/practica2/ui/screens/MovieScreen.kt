@@ -12,20 +12,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.practica2.viewmodel.MovieViewModel
-import java.net.URLEncoder
-import java.nio.charset.StandardCharsets
 
 @Composable
 fun MovieScreen(
     navController: NavController,
     viewModel: MovieViewModel = viewModel()
 ) {
-
     val state = viewModel.uiState
 
     when (state) {
 
-        is com.example.practica2.ui.screens.UiState.Loading -> {
+        is UiState.Loading -> {
             Box(Modifier.fillMaxSize()) {
                 CircularProgressIndicator(
                     modifier = Modifier.align(androidx.compose.ui.Alignment.Center)
@@ -33,7 +30,7 @@ fun MovieScreen(
             }
         }
 
-        is com.example.practica2.ui.screens.UiState.Success -> {
+        is UiState.Success -> {
             LazyColumn(
                 contentPadding = PaddingValues(16.dp)
             ) {
@@ -46,7 +43,6 @@ fun MovieScreen(
                                 navController.navigate("detail/${movie.id}")
                             }
                     ) {
-
                         AsyncImage(
                             model = movie.image,
                             contentDescription = movie.title,
@@ -57,16 +53,36 @@ fun MovieScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
+                        // ✅ Mostrar datos adicionales
                         Text(
                             text = movie.title,
                             style = MaterialTheme.typography.titleMedium
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Text(
+                            text = "Director: ${movie.director}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+
+                        Text(
+                            text = "Año: ${movie.year}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Text(
+                            text = movie.description,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 3 // muestra solo un resumen
                         )
                     }
                 }
             }
         }
 
-        is com.example.practica2.ui.screens.UiState.Error -> {
+        is UiState.Error -> {
             Text(text = state.message)
         }
     }

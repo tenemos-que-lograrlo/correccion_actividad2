@@ -9,7 +9,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.practica2.viewmodel.MovieViewModel
-import java.net.URLDecoder
 
 @Composable
 fun DetailScreen(
@@ -17,7 +16,6 @@ fun DetailScreen(
     navController: NavController,
     viewModel: MovieViewModel = viewModel()
 ) {
-
     val state = viewModel.uiState
 
     val movie = (state as? UiState.Success)
@@ -47,6 +45,25 @@ fun DetailScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(300.dp)
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // ✅ Mostrar datos adicionales
+        Text(text = "Título: ${movie.title}", style = MaterialTheme.typography.titleLarge)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(text = "Director: ${movie.director}", style = MaterialTheme.typography.bodyMedium)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(text = "Año: ${movie.year}", style = MaterialTheme.typography.bodyMedium)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(text = "Descripción:", style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = movie.description,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp)
         )
     }
 }
